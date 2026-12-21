@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-type="product">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090909">
+    <title>ÉTHER — Extrait de Parfum Nº 01</title>
+    <meta name="description" content="Discover ÉTHER Nº 01, an extrait de parfum with bergamot, black iris and amber wood.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='%23090909'/%3E%3Ctext x='12' y='40' font-size='38' fill='%23eae5dc'%3EÉ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="engine/three-core.js"></script>
+    <script defer src="engine/ether-3d.js"></script>
+    <script defer src="js/story.js"></script>
+    <script defer src="js/boutique.js"></script>
+  </head>
+  <body>
+    <noscript>
+      <style>#load, #film, #runway, header, footer, aside {display:none}</style>
+      <p>ÉTHER — Extrait de Parfum Nº 01. Enable JavaScript to explore the fragrance.</p>
+    </noscript>
+    <div id="load" aria-label="Loading ÉTHER">
+      <div class="orbit" aria-hidden="true"></div>
+      <span id="percent">0</span>
+    </div>
+    <div id="runway" aria-hidden="true"></div>
+    <div id="film">
+      <canvas id="world" role="img" aria-label="Interactive amber liquid and ÉTHER crystal perfume bottle"></canvas>
+      <main>
+        <h1 class="sr">ÉTHER — Extrait de Parfum Nº 01</h1>
+        <!-- data-cue indica os quatro pontos da transição na rolagem, de 0 a 1. -->
+        <section class="intro" data-cue="-2 -1 .033 .103">
+          <h2>The invisible.<br><em>Made unforgettable.</em></h2>
+        </section>
+        <button class="invitation" data-cue="-2 -1 .013 .047" data-go=".225">
+          Scroll to explore
+          <svg width="12" height="26" viewBox="0 0 12 26" fill="none" aria-hidden="true">
+            <path d="M6 0v24m-5-6 5 6 5-6" stroke="currentColor"/>
+          </svg>
+        </button>
+        <section class="formed float" data-cue=".144 .19 .254 .299">
+          <h2>Formed by<br><em>the unseen.</em></h2>
+        </section>
+        <section class="object" data-cue=".298 .329 .366 .392">
+          <h2>Nº 01</h2>
+          <p>An object of desire.<br><em>A memory in glass.</em></p>
+          <svg class="guides" aria-hidden="true">
+            <g><path/><circle r="2.4"/></g>
+            <g><path/><circle r="2.4"/></g>
+            <g><path/><circle r="2.4"/></g>
+          </svg>
+          <span class="callout"><b>01</b>Hand-finished crystal</span>
+          <span class="callout"><b>02</b>Brushed metal</span>
+          <span class="callout"><b>03</b>Extrait de parfum</span>
+        </section>
+        <div class="rotate" data-cue=".31 .329 .379 .409">↔ &nbsp; Drag to rotate</div>
+        <section class="note float" data-cue=".506 .532 .561 .579">
+          <small>01 &nbsp; / &nbsp; Top note</small>
+          <h2>Bergamot</h2><em>The first impression.</em>
+        </section>
+        <section class="note float" data-cue=".577 .597 .625 .647">
+          <small>02 &nbsp; / &nbsp; Heart note</small>
+          <h2>Black Iris</h2><em>The heart of the unexpected.</em>
+        </section>
+        <section class="note float" data-cue=".644 .666 .711 .736">
+          <small>03 &nbsp; / &nbsp; Base note</small>
+          <h2>Amber Wood</h2><em>What remains.</em>
+        </section>
+        <section class="leave float" data-cue=".821 .84 .859 .888">
+          <h2>Leave<br><em>something</em><br>behind.</h2>
+        </section>
+        <section class="purchase" data-cue=".878 .906 1.1 1.2">
+          <div class="buy">
+            <h2><span data-logo>ÉTHER</span></h2>
+            <h3>Extrait de Parfum Nº 01</h3>
+            <p>A fragrance that lingers long after you leave.</p>
+            <div class="price"><span>100 ml</span><span data-price>€280</span></div>
+            <div class="actions">
+              <div class="qty" data-quantity="product">
+                <button aria-label="Decrease quantity" data-change="-1" disabled>−</button>
+                <output>1</output>
+                <button aria-label="Increase quantity" data-change="1">+</button>
+              </div>
+              <button class="primary" id="add">Add to Bag <span aria-hidden="true">↗</span></button>
+            </div>
+            <details name="information">
+              <summary>Fragrance notes</summary>
+              <p>Bergamot opens the scent. Black iris unfolds at its heart, leaving a warm trail of amber wood.</p>
+            </details>
+            <details name="information">
+              <summary>Product details</summary>
+              <p>Nº 01 · Extrait de parfum. 100 ml / 3.4 fl. oz. Hand-finished crystal with a brushed metal cap and a fine mist atomizer.</p>
+            </details>
+            <details name="information">
+              <summary>Delivery information</summary>
+              <p>This is a concept boutique. You can save a bag on this device. Orders, payments and deliveries are unavailable.</p>
+            </details>
+          </div>
+          <button id="spray" aria-pressed="false">
+            <svg viewBox="0 0 28 22" width="26" height="20" fill="currentColor" aria-hidden="true"></svg>
+            Discover the spray
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <header>
+      <button class="brand" aria-label="ÉTHER home" data-go="0"><span data-logo>ÉTHER</span></button>
+      <nav aria-label="Explore the fragrance">
+        <button data-go=".94">The Fragrance</button>
+        <button data-go=".542">The Essence</button>
+        <button data-go=".354">The Object</button>
+      </nav>
+      <div class="tools">
+        <button class="audio" aria-pressed="false" aria-label="Sound Off">
+          <span class="bars" aria-hidden="true"></span><span id="soundText">Sound Off</span>
+        </button>
+        <button data-panel="Bag">Bag (<span id="count">0</span>)</button>
+        <button class="menu" aria-label="Menu" data-panel="Menu"><i></i><i></i></button>
+      </div>
+    </header>
+    <aside>
+      <button class="chapter" aria-label="Chapters" data-panel="Menu">
+        <span id="number">01</span><i></i>06<span class="name">The Invisible</span>
+      </button>
+      <div class="rail" aria-label="Chapter navigation" role="group"></div>
+    </aside>
+    <footer id="footer" inert>
+      <div class="links">
+        <button data-go=".94">The Fragrance</button>
+        <button data-go=".542">The Essence</button>
+        <button data-panel="Contact">Contact</button>
+        <button data-panel="Instagram">Instagram</button>
+        <button data-panel="Legal">Legal</button>
+        <button class="return" aria-label="Return to the beginning" data-go="0">Return to the beginning &nbsp; ↑</button>
+      </div>
+      <span data-logo>ÉTHER</span>
+      <div>© ÉTHER 2026</div>
+    </footer>
+
+    <dialog aria-labelledby="panelTitle">
+      <div class="panel">
+        <div class="panelHead">
+          <h2 id="panelTitle"></h2><button id="close" aria-label="Close" autofocus>×</button>
+        </div>
+        <div class="menuLinks" data-section="Menu" hidden></div>
+        <div data-section="Bag" hidden>
+          <div id="empty">
+            <h3>Your bag is empty.</h3>
+            <button class="primary" data-go=".94">Discover Nº 01</button>
+          </div>
+          <div id="cart" hidden>
+            <div class="item">
+              <img src="stills/detail.webp" alt="ÉTHER Nº 01">
+              <div>
+                <h3>ÉTHER</h3>
+                <p>Extrait de Parfum Nº 01<br>100 ml · <span data-price>€280</span></p>
+                <div class="qty" data-quantity="bag">
+                  <button aria-label="Decrease quantity" data-change="-1" disabled>−</button>
+                  <output>1</output>
+                  <button aria-label="Increase quantity" data-change="1">+</button>
+                </div>
+                <button class="remove">Remove</button>
+              </div>
+            </div>
+            <div class="total"><span>Subtotal</span><span id="subtotal" aria-live="polite"></span></div>
+            <p id="storageNote">Your bag is saved on this device. Checkout is unavailable in this edition.</p>
+            <button class="primary" id="continue">Continue exploring</button>
+          </div>
+        </div>
+        <p data-section="Contact" hidden>ÉTHER is an independent fragrance concept. There is no customer service inbox or order support for this edition.</p>
+        <p data-section="Instagram" hidden>This edition of ÉTHER has no official Instagram account.</p>
+        <p data-section="Legal" hidden>© ÉTHER 2026. This interactive concept stores only the number of bottles in your bag on this device. No personal details or payment information are collected.</p>
+      </div>
+    </dialog>
+    <div id="dot" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+  </body>
+</html>
