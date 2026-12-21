@@ -1,44 +1,59 @@
 # ÉTHER — Extrait de Parfum Nº 01
 
-Recriação da experiência de perfumaria apresentada por Gustavo Campelo no [vídeo](https://www.youtube.com/watch?v=Ubj15qFKo4g&t=302s). A referência é a [demonstração publicada pelo autor](https://lucky-mediumpurple-porcupine-50.hostingersite.com/). A interface foi mantida em inglês, como no vídeo.
+**[Abrir o site ao vivo](https://ether-parfum.vercel.app/)** · [Explorar o código](dist/js/) · [Ver os testes](tests/validate.cjs)
 
-## Como abrir
+Uma gota de âmbar se transforma em um frasco de perfume conforme a página rola. Esta recriação da [experiência apresentada por Gustavo Campelo](https://www.youtube.com/watch?v=Ubj15qFKo4g&t=374s) explora animação 3D, interação por toque e desempenho em telas pequenas.
 
-Extraia o ZIP inteiro. Dentro de `dist`, abra `index.html` no navegador. O site usa caminhos relativos, fontes locais e JavaScript clássico. Não é necessário instalar Node, iniciar um servidor ou conectar-se à internet.
+[![Cena de abertura do ÉTHER com uma gota de âmbar sobre o logotipo](dist/stills/hero.webp)](https://ether-parfum.vercel.app/)
 
-A rolagem percorre a história nos dois sentidos. Use os seis pontos laterais ou o indicador de capítulo para ir direto a uma cena. No celular, há um menu no alto à direita. Em **The Object**, arraste o frasco na horizontal para girá-lo. **The Fragrance** abre o produto, onde você pode acionar **Discover the spray**, consultar os detalhes e adicionar unidades à sacola. O som começa desligado.
+## Como explorar
 
-## Onde editar
+1. Role a página nos dois sentidos ou use os pontos laterais para navegar pelos seis capítulos.
+2. Em **The Object**, arraste o frasco para os lados para girá-lo. No celular, gire também a tela para conferir como a cena se adapta.
+3. Em **The Fragrance**, experimente **Discover the spray**, abra as notas da fragrância e altere a quantidade na sacola.
 
-| Arquivo | Conteúdo |
+A interface está em inglês e o som começa desligado. A sacola é uma simulação local. A demonstração não processa pagamentos nem envia pedidos.
+
+## Contribuições desta versão
+
+| Desafio | Implementação |
 | --- | --- |
-| `dist/index.html` | Títulos, textos em inglês, descrição da fragrância e estrutura das seções. |
-| `dist/style.css` | Cores, fontes, espaçamento, painéis e regras para celulares. |
-| `dist/js/boutique.js` | Preço unitário, moeda, quantidades, armazenamento da sacola e som sintetizado. |
-| `dist/js/story.js` | Capítulos, rolagem, movimentos, interação com o frasco e carregamento. |
-| `dist/engine/ether-3d.js` | Desenho da marca, frasco, partículas, ingredientes, iluminação e shaders. |
-| `dist/engine/three-core.js` | Bibliotecas gráficas utilizadas pelo motor. |
-| `dist/stills` | Imagens de reserva em paisagem e retrato e foto da sacola. |
-| `dist/fonts` e `dist/licenses` | Fontes locais e avisos de componentes de terceiros. |
+| Sincronizar o movimento com a rolagem | O [controlador de cenas](dist/js/story.js) usa a posição na página para coordenar o frasco, os textos e as dez transições. A animação pode avançar ou retroceder. |
+| Manter o enquadramento no celular | A câmera acompanha a área visível sem alterar a duração da história quando a barra do navegador se move. A troca de orientação preserva o capítulo atual. |
+| Reduzir travamentos no 3D | O [motor WebGL](dist/engine/ether-3d.js) prepara os shaders durante a abertura e ajusta a resolução conforme o tempo de cada quadro. As texturas, a geometria e as partículas de cada perfil são preservadas. |
+| Manter a navegação se o 3D falhar | Imagens locais em retrato e paisagem substituem a cena se o navegador perder o contexto WebGL. Quando o contexto volta, a página tenta retomar a renderização. |
+| Integrar som e sacola | O [módulo da loja](dist/js/boutique.js) sintetiza áudio com a Web Audio API e sincroniza a quantidade entre abas com `localStorage`, quando disponível. |
 
-Os quatro valores de `data-cue` no HTML são início e fim da entrada, seguidos do início e fim da saída. Os números representam frações da rolagem total. A lista `chapters` de `story.js` define o título, o início e o ponto para onde cada atalho leva. Para ajustar o preço, altere `unitPrice` e `currency` em `boutique.js`; o cartão, a sacola e o subtotal são atualizados juntos.
+**Tecnologias** · JavaScript, Three.js, WebGL 2, GLSL, HTML e CSS.
 
-## Recursos e limites
+## Executar e testar
 
-A animação usa WebGL 2. Em aparelhos sem suporte, aparecem as imagens locais correspondentes a cada cena. Nessa versão ficam ocultos o giro e o borrifador. Para inspecionar a alternativa estática, abra a página com `?stills` no fim do endereço. A experiência respeita a preferência de redução de movimento do sistema.
+Clone o repositório ou baixe e extraia o ZIP. Abra [`dist/index.html`](dist/index.html) no navegador. Os scripts, as imagens e as fontes são locais. Não há etapa de compilação nem dependências para instalar.
 
-### Celulares e desempenho
+Para testar o caminho alternativo em aparelhos sem WebGL 2, abra a [versão com imagens estáticas](https://ether-parfum.vercel.app/?stills). Nela, o giro do frasco e o borrifador ficam ocultos. A experiência também respeita a preferência de redução de movimento do sistema.
 
-A câmera e a interface acompanham a área visível da tela. O comprimento da história continua estável quando as barras do navegador aparecem. Em retrato, a ficha do produto pode rolar dentro do próprio painel. Em paisagem, o frasco e as informações aparecem lado a lado.
+Com Node.js, rode a verificação na raiz do repositório.
 
-O motor prepara os materiais durante a abertura e ajusta o tamanho do quadro conforme o tempo de renderização. Mantém todos os efeitos, a geometria e as texturas, com as mesmas 56 mil partículas da composição compacta e 196 mil da versão completa. As rotinas de iluminação e reflexo deixam de executar cálculos quando sua contribuição visual é zero.
+```sh
+node tests/validate.cjs
+```
 
-Para conferir os arquivos do projeto com Node.js, execute `node tests/validate.cjs` na pasta do projeto. A verificação funciona sem instalar pacotes.
+O teste confere os seis capítulos, a ordem das transições, a sintaxe dos quatro scripts e os arquivos de dez fontes e 19 imagens.
 
-O produto em exibição tem 100 ml e custa €280. A sacola armazena apenas a quantidade no navegador, quando o armazenamento local está disponível. O site é uma demonstração sem cadastro, pagamento, envio de pedidos ou integração de entrega. Os painéis de contato e Instagram são informativos, como na referência.
+<details>
+<summary>Guia de edição e publicação</summary>
 
-## Estrutura e origem
+- [`dist/index.html`](dist/index.html) contém o conteúdo e a estrutura. Os quatro valores de `data-cue` marcam o início e o fim da entrada e da saída de cada elemento.
+- [`dist/style.css`](dist/style.css) define a tipografia, os espaçamentos, os painéis e as regras de layout responsivo.
+- [`dist/js/story.js`](dist/js/story.js) define os capítulos e os destinos dos atalhos na lista `chapters`.
+- [`dist/js/boutique.js`](dist/js/boutique.js) concentra o preço e a moeda em `unitPrice` e `currency`.
+- [`dist/engine/`](dist/engine/) reúne o motor de renderização e o núcleo do Three.js.
+- Para hospedagem estática, publique o conteúdo de [`dist/`](dist/) mantendo a estrutura de pastas.
 
-O HTML e os controladores de navegação, som e sacola foram reconstruídos para edição direta. O motor WebGL e os estilos foram adaptados dos arquivos públicos da demonstração. As fontes, os contornos da marca e as imagens de reserva vieram da mesma referência. Este pacote não contém o repositório de desenvolvimento original do autor.
+</details>
 
-Para hospedar em um servidor estático, envie o conteúdo de `dist`, conservando as pastas. A pasta de licenças reúne os avisos de Three.js, Cormorant Garamond e Manrope. Esses avisos se referem aos componentes indicados. Para reutilização pública ou comercial, confira as permissões da marca e dos demais materiais com o autor.
+## Origem e créditos
+
+A direção visual segue a [demonstração de Gustavo Campelo](https://lucky-mediumpurple-porcupine-50.hostingersite.com/). O HTML e os controladores de navegação, som e sacola foram reconstruídos nesta versão. O motor WebGL e os estilos foram adaptados dos arquivos públicos da demonstração, que também forneceu as fontes, os contornos da marca e as imagens de reserva.
+
+Os [avisos de licença](dist/licenses/) cobrem Three.js, Cormorant Garamond e Manrope. Para reutilizar a marca ou os demais materiais da referência, consulte o autor sobre as permissões aplicáveis.
